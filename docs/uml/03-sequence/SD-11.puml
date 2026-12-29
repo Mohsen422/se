@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-11  |  Dashboard report
+footer Hamid Sculpture   /   SRS FR-AN-03..10 / FR-LOG-05
+autonumber
+actor Admin
+participant Panel
+participant AnalyticsService as A
+database Redis
+database DB
+
+Admin -> Panel : open dashboard
+Panel -> A : report
+A -> DB : today, 7 days, 30 days, total, top pages
+A -> Redis : remove entries older than 5 min, ZCARD
+A --> Panel : numbers
+Panel -> DB : latest activity log
+Panel --> Admin : dashboard
+@enduml

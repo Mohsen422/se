@@ -1,0 +1,37 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title UC-03  |  Customer
+footer Hamid Sculpture   /   SRS 2.5.2 / UR-C
+left to right direction
+actor Customer
+rectangle "Hamid Sculpture System" {
+usecase "Edit profile" as U1
+usecase "Manage addresses" as U2
+usecase "Manage cart" as U3
+usecase "Checkout" as U4
+usecase "Pay online" as U5
+usecase "View orders and status" as U6
+usecase "Place pre-order" as U7
+usecase "Pay deposit" as U8
+usecase "Pay remaining balance" as U9
+usecase "Track pre-orders" as U10
+usecase "Reset password" as U11
+usecase "Sign out" as U12
+}
+Customer -- U1
+Customer -- U2
+Customer -- U3
+Customer -- U4
+Customer -- U6
+Customer -- U7
+Customer -- U9
+Customer -- U10
+Customer -- U11
+Customer -- U12
+U4 ..> U5 : <<include>>
+U7 ..> U8 : <<include>>
+U9 ..> U5 : <<include>>
+U8 ..> U5 : <<include>>
+@enduml

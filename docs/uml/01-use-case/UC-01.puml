@@ -1,0 +1,38 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title UC-01  |  Overview
+footer Hamid Sculpture   /   SRS 2.5 / 8.1
+left to right direction
+actor Guest
+actor Customer
+actor Admin
+rectangle "Hamid Sculpture System" {
+usecase "Browse pages, gallery,\nproducts, articles" as Browse
+usecase "Manage cart" as Cart
+usecase "Register / Sign in" as Auth
+usecase "Manage profile and addresses" as Profile
+usecase "Buy ready product" as Buy
+usecase "Place and track pre-order" as Pre
+usecase "Manage products" as Cat
+usecase "Manage articles" as Cms
+usecase "Manage SEO" as Seo
+usecase "Manage orders and pre-orders" as Ord
+usecase "View analytics and activity log" as Rep
+}
+Guest -- Browse
+Guest -- Cart
+Guest -- Auth
+Customer -- Browse
+Customer -- Cart
+Customer -- Profile
+Customer -- Buy
+Customer -- Pre
+Admin -- Auth
+Admin -- Cat
+Admin -- Cms
+Admin -- Seo
+Admin -- Ord
+Admin -- Rep
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title DP-01  |  Deployment
+footer Hamid Sculpture   /   SRS 4.4 / 7.1
+node "Client device" {
+artifact "Web browser" as B
+}
+node "Server" {
+node "Web server" as WS
+node "PHP runtime" {
+artifact "Laravel app" as APP
+}
+node "Supervisor / systemd" {
+artifact "queue:work" as W
+}
+node "Cron" {
+artifact "schedule:run\n(cleanup, backup)" as CR
+}
+database "Relational DB" as DB
+database Redis as R
+folder "Image storage" as FS
+}
+cloud "SMS provider" as SMS
+cloud "Payment gateway" as PG
+B --> WS : HTTPS
+WS --> APP
+APP --> DB
+APP --> R : cache, active visitors
+APP --> FS
+APP --> PG
+W --> DB : jobs
+W --> SMS
+CR --> APP
+@enduml

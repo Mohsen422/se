@@ -1,0 +1,19 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SM-01  |  Pre-order lifecycle
+footer Hamid Sculpture   /   SRS 5.9
+[*] --> awaiting_deposit : submit
+awaiting_deposit --> awaiting_deposit : payment failed
+awaiting_deposit --> in_production : deposit verified
+awaiting_deposit --> cancelled : cancel or expired
+in_production --> awaiting_balance : admin marks ready
+awaiting_balance --> awaiting_balance : payment failed
+awaiting_balance --> ready_to_ship : balance verified
+ready_to_ship --> shipped : admin ships
+shipped --> delivered : admin confirms
+delivered --> [*]
+cancelled --> [*]
+note right of in_production : Cancel and refund after deposit\nare not defined yet (TBD-05).
+@enduml

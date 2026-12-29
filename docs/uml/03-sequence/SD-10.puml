@@ -1,0 +1,27 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-10  |  Page view and active visitor
+footer Hamid Sculpture   /   SRS FR-AN-01,02,08,09,11
+autonumber
+actor Visitor
+participant "TrackPageView\nmiddleware" as M
+participant Page
+participant AnalyticsService as A
+database Redis
+database DB
+
+Visitor -> M : GET public page
+M -> Page : handle
+Page --> Visitor : response
+M -> A : track (after response)
+opt public page, not bot, not admin
+A -> Redis : ZADD active_visitors now visitorId (with TTL)
+A -> Redis : SET seen:visitor:path NX EX
+alt not a repeat
+A -> DB : increment daily counter
+end
+end
+note over A, Redis : Redis failure is logged and never breaks the page.
+@enduml

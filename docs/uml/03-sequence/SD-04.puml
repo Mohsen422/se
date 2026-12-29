@@ -1,0 +1,30 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-04  |  Cart update
+footer Hamid Sculpture   /   SRS FR-CART-01..04
+autonumber
+actor Visitor
+participant Web
+participant CartService
+database DB
+
+Visitor -> Web : add / change quantity / remove
+Web -> CartService : request
+CartService -> DB : resolve cart (user or guest cookie)
+alt no cart
+CartService -> DB : create cart with expiry
+end
+alt remove
+CartService -> DB : delete item
+else add or change
+CartService -> DB : check published, ready, stock
+alt not available
+CartService --> Web : error
+else available
+CartService -> DB : upsert item
+end
+end
+Web --> Visitor : updated cart
+@enduml

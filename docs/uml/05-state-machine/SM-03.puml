@@ -1,0 +1,13 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SM-03  |  Article
+footer Hamid Sculpture   /   SRS 5.7.3 / BR-11
+[*] --> draft : create
+draft --> published : publish
+published --> published : edit
+published --> draft : unpublish
+draft --> [*] : delete
+published --> [*] : delete
+@enduml

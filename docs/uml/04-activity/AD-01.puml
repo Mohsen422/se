@@ -1,0 +1,24 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-01  |  Registration
+footer Hamid Sculpture   /   SRS FR-AUTH / BR-01,02
+start
+:Enter mobile;
+if (Mobile already registered?) then (yes)
+ :Show error;
+ stop
+else (no)
+endif
+:Send OTP (rate limited);
+:Enter code;
+if (Code valid and not expired?) then (yes)
+ :Set password;
+ :Create account;
+ :Merge guest cart;
+else (no)
+ :Show error;
+endif
+stop
+@enduml

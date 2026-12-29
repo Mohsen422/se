@@ -1,0 +1,16 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SM-04  |  Product visibility
+footer Hamid Sculpture   /   SRS FR-PROD-03,07
+[*] --> unpublished : create
+unpublished --> published : publish
+published --> unpublished : disable
+unpublished --> [*] : delete (never ordered)
+state published {
+ [*] --> available
+ available --> sold_out : stock or edition reaches 0
+ sold_out --> available : restocked
+}
+@enduml

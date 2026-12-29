@@ -1,0 +1,51 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CO-01  |  Components
+footer Hamid Sculpture   /   SRS 4.2 - 4.6
+[Browser\nBlade + Tailwind + Vanilla JS] as B
+package "Laravel Modular Monolith" {
+[HTTP routes and middleware] as H
+[Auth] 
+[Customer]
+[Catalog]
+[Gallery]
+[Cart]
+[Orders]
+[PreOrders]
+[Content]
+[SEO]
+[Analytics]
+[ActivityLog]
+[Queue worker] as W
+}
+database "Relational DB" as DB
+database Redis
+cloud "SMS provider" as SMS
+cloud "Payment gateway" as PG
+B --> H : HTTPS
+H --> Auth
+H --> Customer
+H --> Catalog
+H --> Gallery
+H --> Cart
+H --> Orders
+H --> PreOrders
+H --> Content
+H --> SEO
+H --> Analytics
+Auth --> Cart
+Cart --> Catalog
+Orders --> Cart
+PreOrders --> Orders
+Orders --> PG
+Catalog --> ActivityLog
+Content --> ActivityLog
+PreOrders --> ActivityLog
+Analytics --> Redis
+Catalog --> Redis : cache
+Auth --> DB : modules persist\nin one DB
+W --> DB : jobs, failed_jobs
+W --> SMS
+@enduml

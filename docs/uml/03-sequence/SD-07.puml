@@ -1,0 +1,34 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-07  |  Completion, balance, delivery
+footer Hamid Sculpture   /   SRS FR-PRE-07
+autonumber
+actor Admin
+actor Customer
+participant Web
+participant PreOrderService as S
+database DB
+participant PaymentGateway as G
+queue Queue
+
+Admin -> Web : work is finished
+Web -> S : markReady
+S -> DB : status awaiting_balance, readyAt, activity log
+S -> Queue : notify customer by SMS
+Customer -> Web : pay remaining balance
+Web -> S : create payment(balance)
+S -> G : start
+G --> Web : callback
+Web -> S : confirmBalance
+S -> G : verify
+alt paid
+S -> DB : status ready_to_ship
+else failed
+S -> DB : stays awaiting_balance
+end
+Admin -> Web : shipped, later delivered
+Web -> S : updateStatus
+S -> DB : save status and activity log
+@enduml

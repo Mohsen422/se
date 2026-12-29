@@ -1,0 +1,38 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-05  |  Regular checkout
+footer Hamid Sculpture   /   SRS FR-ORD-01..07
+autonumber
+actor Customer
+participant Web
+participant CheckoutService as S
+database DB
+participant PaymentGateway as G
+
+Customer -> Web : checkout with address
+Web -> S : placeOrder
+group DB transaction
+S -> DB : lock products, recheck stock
+alt stock not enough
+S --> Web : error, back to cart
+else available
+S -> DB : create order (isPreorder=false), items, payment(full)
+S -> DB : reserve stock
+end
+end
+opt order created
+S -> G : start payment
+Web --> Customer : redirect to gateway
+G --> Web : callback
+Web -> G : verify (idempotent)
+alt paid
+Web -> DB : payment paid, order paid, clear cart
+else failed
+Web -> DB : payment failed, order stays pending_payment
+end
+Web --> Customer : result
+end
+note over S, DB : Cancel or timeout releases the reserved stock.
+@enduml

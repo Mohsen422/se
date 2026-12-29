@@ -1,0 +1,38 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title UC-04  |  Administrator
+footer Hamid Sculpture   /   SRS 2.5.3 / UR-A
+left to right direction
+actor Admin
+rectangle "Hamid Sculpture System" {
+usecase "Sign in" as A1
+usecase "Create / edit / disable product" as A2
+usecase "Choose product template" as A3
+usecase "Set predefined attributes" as A4
+usecase "Upload images" as A5
+usecase "Create / edit / delete article" as A6
+usecase "Publish article" as A7
+usecase "Manage SEO data" as A8
+usecase "Manage orders" as A9
+usecase "Manage pre-orders" as A10
+usecase "View page views" as A11
+usecase "View active visitors" as A12
+usecase "View activity log" as A13
+}
+Admin -- A1
+Admin -- A2
+Admin -- A6
+Admin -- A7
+Admin -- A8
+Admin -- A9
+Admin -- A10
+Admin -- A11
+Admin -- A12
+Admin -- A13
+A2 ..> A3 : <<include>>
+A4 ..> A2 : <<extend>>
+A5 ..> A2 : <<extend>>
+A5 ..> A6 : <<extend>>
+@enduml

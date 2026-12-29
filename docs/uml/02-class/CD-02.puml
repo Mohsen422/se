@@ -1,0 +1,45 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CD-02  |  Accounts and cart
+footer Hamid Sculpture   /   SRS 5.2 - 5.4
+skinparam classAttributeIconSize 0
+hide empty members
+class User {
+ +id
+ +name
+ +mobile {unique}
+ +password : hash
+ +role : UserRole
+ +mobileVerifiedAt
+}
+enum UserRole {
+ customer
+ admin
+}
+class CustomerProfile
+class Address {
+ +receiver
+ +province
+ +city
+ +line
+ +postalCode
+}
+class Cart {
+ +userId : nullable
+ +guestToken : nullable
+ +expiresAt
+ +mergeInto(userCart)
+}
+class CartItem {
+ +quantity
+}
+User ..> UserRole
+User "1" *-- "0..1" CustomerProfile
+User "1" *-- "0..*" Address
+User "0..1" -- "0..1" Cart
+Cart "1" *-- "0..*" CartItem
+CartItem "0..*" --> "1" Product
+note bottom of Cart : Merge: account cart quantity wins.\nExactly one admin account in V1.
+@enduml

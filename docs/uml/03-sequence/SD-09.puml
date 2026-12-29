@@ -1,0 +1,26 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-09  |  Publish article
+footer Hamid Sculpture   /   SRS FR-CMS / FR-SEO
+autonumber
+actor Admin
+participant Panel
+participant ArticleService as S
+database DB
+queue Queue
+participant SitemapService as Map
+
+Admin -> Panel : title, slug, blocks, images, SEO
+Panel -> S : save draft or publish
+S -> S : validate, unique slug
+S -> DB : save article, media, SEO
+S -> DB : activity log
+opt publish
+S -> DB : status published, publishedAt
+S -> Queue : RebuildSitemapJob
+Queue -> Map : build sitemap.xml
+end
+S --> Panel : result
+@enduml

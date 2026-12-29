@@ -1,0 +1,25 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-08  |  Create or edit product
+footer Hamid Sculpture   /   SRS FR-PROD / FR-TPL
+autonumber
+actor Admin
+participant Panel
+participant ProductService as S
+database DB
+collections Storage
+
+Admin -> Panel : data, template, attributes, images, SEO
+Panel -> S : save
+S -> S : authorize admin and validate
+alt invalid
+S --> Panel : field errors
+else valid
+S -> Storage : store images
+S -> DB : product, attribute values, media, SEO (transaction)
+S -> DB : activity log
+S --> Panel : success
+end
+@enduml

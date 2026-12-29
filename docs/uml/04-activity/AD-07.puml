@@ -1,0 +1,24 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-07  |  Product management
+footer Hamid Sculpture   /   SRS 5.5
+start
+:Enter title, price, sale mode;
+:Choose one fixed template;
+:Select predefined attributes and set values;
+:Upload images;
+if (Pre-order sale mode?) then (yes)
+ :Set deposit, lead time and edition size;
+else (no)
+ :Set stock;
+endif
+if (Valid?) then (yes)
+ :Save as published or unpublished;
+ :Record activity;
+else (no)
+ :Show errors;
+endif
+stop
+@enduml

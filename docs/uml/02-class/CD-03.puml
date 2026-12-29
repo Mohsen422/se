@@ -1,0 +1,52 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CD-03  |  Catalog
+footer Hamid Sculpture   /   SRS 5.5 / 5.6
+skinparam classAttributeIconSize 0
+hide empty members
+class Product {
+ +title
+ +slug
+ +price
+ +stock
+ +saleMode : SaleMode
+ +editionSize : nullable
+ +depositAmount : nullable
+ +leadTimeDays
+ +isPublished
+}
+enum SaleMode {
+ ready
+ limited_edition
+ made_to_order
+}
+class ProductTemplate {
+ +key : standard|editorial|storytelling
+ +view
+}
+class ProductAttribute {
+ +name
+ +unit
+}
+class ProductAttributeValue {
+ +value
+}
+class ProductMedia {
+ +path
+ +alt
+ +sortOrder
+}
+class GalleryItem {
+ +title
+ +imagePath
+}
+Product ..> SaleMode
+ProductTemplate "1" -- "0..*" Product
+Product "1" *-- "0..*" ProductAttributeValue
+ProductAttribute "1" -- "0..*" ProductAttributeValue
+Product "1" *-- "0..*" ProductMedia
+Product "0..1" -- "0..*" GalleryItem
+note bottom of ProductAttribute : Seeded by the system.\nAdmin cannot create attributes.
+@enduml

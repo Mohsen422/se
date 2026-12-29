@@ -1,0 +1,59 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title PK-01  |  Packages
+footer Hamid Sculpture   /   SRS 4.1 / NFR-MNT-01
+package "app" {
+package "Http" {
+package Controllers {
+}
+package Middleware {
+}
+}
+package "Modules" {
+ package Auth {
+ }
+ package Customer {
+ }
+ package Catalog {
+ }
+ package Gallery {
+ }
+ package Cart {
+ }
+ package Order {
+ }
+ package PreOrder {
+ }
+ package Content {
+ }
+ package Seo {
+ }
+ package Analytics {
+ }
+ package ActivityLog {
+ }
+ package Media {
+ }
+}
+package "Jobs" {
+}
+}
+package "resources/views" as Views {
+}
+Controllers ..> Modules
+Controllers ..> Views
+Jobs ..> Modules
+Auth ..> Cart
+Cart ..> Catalog
+Order ..> Cart
+PreOrder ..> Order
+Catalog ..> Media
+Content ..> Media
+Catalog ..> Seo
+Content ..> Seo
+Catalog ..> ActivityLog
+Content ..> ActivityLog
+PreOrder ..> ActivityLog
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-06  |  Visit counting
+footer Hamid Sculpture   /   SRS 5.11
+start
+:Request arrives;
+if (Public page, not bot, not admin?) then (yes)
+ :Refresh visitor activity in Redis;
+ if (Repeat view in short window?) then (no)
+  :Increment daily page counter in DB;
+ else (yes)
+ endif
+else (no)
+endif
+stop
+@enduml

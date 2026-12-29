@@ -1,0 +1,15 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SM-02  |  Regular order
+footer Hamid Sculpture   /   SRS 5.8
+[*] --> pending_payment : checkout
+pending_payment --> paid : payment verified
+pending_payment --> cancelled : cancel or timeout / release stock
+paid --> processing : admin
+processing --> shipped : admin
+shipped --> delivered : admin
+delivered --> [*]
+cancelled --> [*]
+@enduml

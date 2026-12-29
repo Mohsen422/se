@@ -1,0 +1,66 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CD-04  |  Orders and pre-orders
+footer Hamid Sculpture   /   SRS 5.8 / 5.9
+skinparam classAttributeIconSize 0
+hide empty members
+class Order {
+ +code
+ +isPreorder : bool
+ +status : OrderStatus
+ +total
+ +addressSnapshot
+}
+class OrderItem {
+ +titleSnapshot
+ +unitPrice
+ +quantity
+}
+class PreOrderDetail {
+ +type : PreOrderType
+ +depositAmount
+ +remainingAmount
+ +editionNumber : nullable
+ +status : PreOrderStatus
+ +dueDate
+ +readyAt
+}
+class Payment {
+ +kind : full|deposit|balance
+ +amount
+ +status : pending|paid|failed
+ +gatewayRef {unique}
+ +paidAt
+}
+enum PreOrderType {
+ limited_edition
+ made_to_order
+}
+enum PreOrderStatus {
+ awaiting_deposit
+ in_production
+ awaiting_balance
+ ready_to_ship
+ shipped
+ delivered
+ cancelled
+}
+enum OrderStatus {
+ pending_payment
+ paid
+ processing
+ shipped
+ delivered
+ cancelled
+}
+Order "1" *-- "1..*" OrderItem
+Order "1" *-- "0..1" PreOrderDetail : only if isPreorder
+Order "1" -- "0..*" Payment
+OrderItem "0..*" --> "1" Product
+Order ..> OrderStatus
+PreOrderDetail ..> PreOrderType
+PreOrderDetail ..> PreOrderStatus
+note bottom of Order : A pre-order holds exactly one item and never\npasses through the cart. Its lifecycle is\nPreOrderDetail.status, not Order.status.
+@enduml

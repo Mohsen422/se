@@ -1,0 +1,35 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-02  |  Sign in and cart merge
+footer Hamid Sculpture   /   SRS FR-AUTH-06..09 / FR-CART-05..07
+autonumber
+actor Guest
+participant Web
+participant AuthService
+participant CartService
+database DB
+
+Guest -> Web : mobile, password
+Web -> AuthService : login
+AuthService -> DB : find user, check hash
+alt invalid
+AuthService --> Web : error
+else valid
+AuthService -> AuthService : regenerate session
+AuthService -> CartService : merge(guestCart, userCart)
+group DB transaction
+CartService -> DB : load both carts
+loop each guest item
+alt product already in account cart
+CartService -> CartService : keep account quantity
+else new product
+CartService -> DB : move item to account cart
+end
+end
+CartService -> DB : delete guest cart
+end
+Web --> Guest : signed in
+end
+@enduml

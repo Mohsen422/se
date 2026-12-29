@@ -1,0 +1,24 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-05  |  Article publishing
+footer Hamid Sculpture   /   SRS FR-CMS
+start
+:Enter title, slug and text;
+:Arrange images (full, limited, two per row) with alt text;
+:Set SEO data;
+if (Valid and slug unique?) then (no)
+ :Show errors;
+ stop
+else (yes)
+endif
+if (Publish now?) then (yes)
+ :Save as published with date;
+ :Queue sitemap rebuild;
+else (no)
+ :Save as draft (not public);
+endif
+:Record activity;
+stop
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-04  |  Pre-order process
+footer Hamid Sculpture   /   SRS 5.9 / BR-12..14
+|Customer|
+start
+:Open pre-order page and read conditions;
+if (Signed in?) then (no)
+ :Sign in;
+else (yes)
+endif
+:Submit pre-order;
+|System|
+if (Capacity available?) then (no)
+ :Show error;
+ stop
+else (yes)
+endif
+:Create order with pre_order_details;
+|Customer|
+:Pay deposit;
+|System|
+if (Verified?) then (no)
+ :Stay awaiting_deposit;
+ stop
+else (yes)
+endif
+:Start production, set due date;
+|Admin|
+:Produce the work;
+:Mark as ready;
+|System|
+:Notify customer;
+|Customer|
+:Pay remaining balance;
+|System|
+if (Verified?) then (no)
+ :Stay awaiting_balance;
+ stop
+else (yes)
+endif
+|Admin|
+:Ship and mark delivered;
+stop
+@enduml

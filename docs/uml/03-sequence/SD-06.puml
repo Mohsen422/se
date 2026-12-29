@@ -1,0 +1,41 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-06  |  Pre-order and deposit
+footer Hamid Sculpture   /   SRS FR-PRE-01..06
+autonumber
+actor Customer
+participant Web
+participant PreOrderService as S
+database DB
+participant PaymentGateway as G
+
+Customer -> Web : open pre-order page
+Web --> Customer : conditions, deposit, lead time
+Customer -> Web : accept and submit
+Web -> S : place (signed-in customer only)
+group DB transaction
+S -> DB : lock product, check capacity and duplicate
+alt rejected
+S --> Web : error
+else accepted
+S -> DB : create order(isPreorder), item, pre_order_details, payment(deposit)
+end
+end
+opt order created
+S -> G : start deposit payment
+G --> Web : callback
+Web -> S : confirmDeposit
+S -> G : verify
+alt paid
+group DB transaction
+S -> DB : lock product, assign edition number if limited
+S -> DB : status in_production, dueDate = now + leadTimeDays
+end
+else failed
+S -> DB : stays awaiting_deposit
+end
+Web --> Customer : result
+end
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-01  |  Registration
+footer Hamid Sculpture   /   SRS FR-AUTH-01..05
+autonumber
+actor Guest
+participant Web
+participant AuthService
+database DB
+queue Queue
+participant SMS
+
+Guest -> Web : mobile number
+Web -> AuthService : sendOtp (rate limited)
+AuthService -> DB : mobile already registered?
+alt exists or limit reached
+AuthService --> Web : error
+Web --> Guest : message in Persian
+else allowed
+AuthService -> Queue : SendOtpJob
+Queue -> SMS : send code
+Guest -> Web : code
+Web -> AuthService : verify code
+alt wrong or expired
+AuthService --> Web : error
+else valid
+Guest -> Web : password
+Web -> AuthService : register
+AuthService -> DB : create user (hashed password)
+ref over Web, DB : SD-02 cart merge
+Web --> Guest : signed in
+end
+end
+@enduml

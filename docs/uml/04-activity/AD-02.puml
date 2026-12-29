@@ -1,0 +1,22 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-02  |  Cart merge
+footer Hamid Sculpture   /   SRS FR-CART-05..07 / BR-06
+start
+:Sign in or register succeeds;
+if (Guest cart has items?) then (yes)
+ while (Unprocessed guest item?) is (yes)
+  if (Product in account cart?) then (yes)
+   :Keep account quantity;
+  else (no)
+   :Move item to account cart;
+  endif
+ endwhile (no)
+ :Delete guest cart;
+else (no)
+endif
+:Recheck stock when checkout continues;
+stop
+@enduml

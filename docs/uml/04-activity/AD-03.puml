@@ -1,0 +1,29 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title AD-03  |  Regular checkout
+footer Hamid Sculpture   /   SRS FR-ORD / NFR-REL-02
+start
+:Review cart;
+if (Signed in?) then (no)
+ :Sign in or register (cart is merged);
+else (yes)
+endif
+:Choose address;
+if (Stock available?) then (no)
+ :Ask to update cart;
+ stop
+else (yes)
+endif
+:Create order, payment and stock reservation
+in one transaction;
+:Pay at gateway;
+if (Payment verified?) then (yes)
+ :Mark paid, clear cart;
+else (no)
+ :Keep order pending, allow retry
+(stock released on timeout);
+endif
+stop
+@enduml

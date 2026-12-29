@@ -1,0 +1,50 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CD-05  |  Content, SEO, analytics, log
+footer Hamid Sculpture   /   SRS 5.7 / 5.10 - 5.12
+skinparam classAttributeIconSize 0
+hide empty members
+class Article {
+ +title
+ +slug {unique}
+ +content : blocks
+ +featuredImage
+ +status : draft|published
+ +publishedAt
+}
+class ArticleMedia {
+ +path
+ +alt
+ +layout : full|limited|pair
+ +width
+ +align
+}
+class SeoMeta {
+ +metaTitle
+ +metaDescription
+ +canonicalUrl
+ +ogTitle
+ +ogImage
+ +indexable : bool
+}
+class PageView {
+ +path
+ +date
+ +views
+}
+class ActivityLog {
+ +adminId
+ +action
+ +subjectType
+ +subjectId
+ +createdAt
+}
+Article "1" *-- "0..*" ArticleMedia
+Article "1" *-- "0..1" SeoMeta : morph
+Product "1" *-- "0..1" SeoMeta : morph
+GalleryItem "1" *-- "0..1" SeoMeta : morph
+User "1" -- "0..*" ActivityLog : admin
+note bottom of PageView : Daily counter per path, stored in DB.\nActive visitors live only in Redis.
+@enduml

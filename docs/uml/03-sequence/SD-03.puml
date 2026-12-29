@@ -1,0 +1,35 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title SD-03  |  Password reset
+footer Hamid Sculpture   /   SRS FR-AUTH-10..11
+autonumber
+actor Customer
+participant Web
+participant OtpThrottle
+participant ResetPasswordController as C
+database DB
+participant "SMS (Ghasedak)" as SMS
+
+Customer -> Web : mobile
+Web -> OtpThrottle : POST
+alt too many attempts
+OtpThrottle --> Web : 429
+else allowed
+OtpThrottle -> C : request code
+C -> DB : store code with expiry
+C -> SMS : send code
+Customer -> Web : code
+Web -> OtpThrottle : POST otp
+OtpThrottle -> C : verify
+alt invalid or expired
+C --> Web : error
+else valid
+Customer -> Web : new password
+Web -> C : POST new (verified session)
+C -> DB : save hash, invalidate code
+C --> Web : success
+end
+end
+@enduml

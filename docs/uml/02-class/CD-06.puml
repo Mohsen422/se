@@ -1,0 +1,51 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title CD-06  |  Application services
+footer Hamid Sculpture   /   SRS 4.1
+skinparam classAttributeIconSize 0
+hide empty members
+class AuthService {
+ +sendOtp(mobile)
+ +register(mobile, otp, password)
+ +login(mobile, password)
+ +resetPassword(mobile, otp, password)
+}
+class CartService {
+ +add(cart, product, qty)
+ +merge(guestCart, userCart)
+}
+class CheckoutService {
+ +placeOrder(cart, address)
+}
+class PreOrderService {
+ +place(customer, product, address)
+ +confirmDeposit(payment)
+ +markReady(order)
+ +confirmBalance(payment)
+ +updateStatus(order, status)
+}
+interface PaymentGateway {
+ +start(payment)
+ +verify(reference)
+}
+class ProductService
+class ArticleService
+class SitemapService
+class AnalyticsService {
+ +track(path, visitorId)
+ +report(range)
+ +activeCount()
+}
+class ActivityLogger {
+ +record(action, subject)
+}
+AuthService ..> CartService : merge after sign in
+CheckoutService ..> PaymentGateway
+PreOrderService ..> PaymentGateway
+ProductService ..> ActivityLogger
+ArticleService ..> ActivityLogger
+ArticleService ..> SitemapService
+PreOrderService ..> ActivityLogger
+@enduml

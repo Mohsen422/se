@@ -1,0 +1,32 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+skinparam backgroundColor white
+title UC-02  |  Guest
+footer Hamid Sculpture   /   SRS 2.5.1 / UR-G
+left to right direction
+actor Guest
+rectangle "Hamid Sculpture System" {
+usecase "View public pages" as U1
+usecase "View gallery" as U2
+usecase "View products" as U3
+usecase "Read published articles" as U4
+usecase "Add to guest cart" as U5
+usecase "Update / remove cart item" as U6
+usecase "Register" as U7
+usecase "Sign in" as U8
+usecase "Verify phone by OTP" as U9
+usecase "Merge guest cart" as U10
+}
+Guest -- U1
+Guest -- U2
+Guest -- U3
+Guest -- U4
+Guest -- U5
+Guest -- U6
+Guest -- U7
+Guest -- U8
+U7 ..> U9 : <<include>>
+U10 ..> U7 : <<extend>>
+U10 ..> U8 : <<extend>>
+@enduml
